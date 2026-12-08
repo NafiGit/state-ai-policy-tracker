@@ -1,0 +1,62 @@
+[
+ {
+  "adapter": "google_news",
+  "kind": "news",
+  "fetched": 1166,
+  "errors": []
+ },
+ {
+  "adapter": "pib",
+  "kind": "official",
+  "fetched": 820,
+  "errors": []
+ },
+ {
+  "adapter": "state_gov_sites",
+  "kind": "official",
+  "fetched": 800,
+  "errors": []
+ },
+ {
+  "adapter": "hindu_karnataka",
+  "kind": "news",
+  "fetched": 60,
+  "errors": []
+ },
+ {
+  "adapter": "hindu_tamil_nadu",
+  "kind": "news",
+  "fetched": 60,
+  "errors": []
+ },
+ {
+  "adapter": "hindu_kerala",
+  "kind": "news",
+  "fetched": 60,
+  "errors": []
+ },
+ {
+  "adapter": "hindu_telangana",
+  "kind": "news",
+  "fetched": 60,
+  "errors": []
+ },
+ {
+  "adapter": "hindu_tech",
+  "kind": "news",
+  "fetched": 60,
+  "errors": []
+ },
+ {
+  "adapter": "indianexpress_tech",
+  "kind": "news",
+  "fetched": 200,
+  "errors": []
+ },
+ {
+  "adapter": "et_government",
+  "kind": "news",
+  "fetched": 10,
+  "errors": []
+ }
+]

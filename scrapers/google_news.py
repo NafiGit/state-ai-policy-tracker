@@ -69,7 +69,7 @@ class GoogleNewsScraper(BaseScraper):
                 q = tpl.format(state=state) + f" when:{self.window}"
                 url = FEED.format(q=urllib.parse.quote(q))
                 try:
-                    items = parse_rss(self.http.get(url))
+                    items = parse_rss(self.http.get(url, robots=False))
                 except Exception as e:
                     self.errors.append(f"{self.name} [{state}]: {e}")
                     continue

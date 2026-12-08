@@ -48,7 +48,7 @@ class RSSFeedScraper(BaseScraper):
 
 def _site_search(scraper: BaseScraper, site: str, terms: str, window: str, label: str) -> list[RawArticle]:
     q = f"site:{site} {terms} when:{window}"
-    items = parse_rss(scraper.http.get(FEED.format(q=urllib.parse.quote(q))))
+    items = parse_rss(scraper.http.get(FEED.format(q=urllib.parse.quote(q)), robots=False))
     out = []
     for it in items:
         title = it["title"]

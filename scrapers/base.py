@@ -21,7 +21,7 @@ from typing import Optional
 USER_AGENT = "StateAIPolicyTracker/0.1 (+research; contact: {})".format(
     os.environ.get("TRACKER_CONTACT", "not-set")
 )
-DELAY = float(os.environ.get("TRACKER_DELAY", "1.0"))
+DELAY = float(os.environ.get("TRACKER_DELAY", "1.5"))
 CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "cache")
 
 
@@ -87,13 +87,15 @@ class PoliteHTTP:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read()
 
-    def get(self, url: str, timeout: int = 30, retries: int = 2) -> bytes:
+    def get(self, url: str, timeout: int = 30, retries: int = 2, robots: bool = True) -> bytes:
+        """robots=False is only for subscription feeds read the way a feed reader reads them.
+        See README, 'Sourcing trade-offs'."""
         key = hashlib.sha1(url.encode()).hexdigest()
         path = os.path.join(CACHE_DIR, key)
         if self.use_cache and os.path.exists(path):
             with open(path, "rb") as fh:
                 return fh.read()
-        if not self._allowed(url):
+        if robots and not self._allowed(url):
             raise FetchError(f"robots.txt disallows {url}")
         err: Exception | None = None
         for attempt in range(retries + 1):
