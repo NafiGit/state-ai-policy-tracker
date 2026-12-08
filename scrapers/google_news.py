@@ -40,7 +40,7 @@ def decode_google_news_url(link: str) -> str | None:
     token = m.group(1)
     try:
         raw = base64.urlsafe_b64decode(token + "=" * (-len(token) % 4))
-    except Exception:
+    except ValueError:
         return None
     found = re.search(rb"https?://[\x21-\x7e]+", raw)
     if not found:

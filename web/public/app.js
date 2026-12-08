@@ -66,7 +66,7 @@ function renderList() {
   $("more").hidden = rows.length <= state.shown;
 }
 
-let paths, color;
+let paths;
 function renderMap(geo) {
   const svg = d3.select("#map");
   const w = 440, h = 500;
@@ -75,15 +75,14 @@ function renderMap(geo) {
   const path = d3.geoPath(proj);
   paths = svg.append("g").selectAll("path").data(geo.features).join("path")
     .attr("d", path)
-    .on("click", (_, f) => { setState(state.st === f.properties.name ? "" : f.properties.name); })
-    .append("title");
-  paths = svg.selectAll("path");
+    .on("click", (_, f) => setState(state.st === f.properties.name ? "" : f.properties.name));
+  paths.append("title");
 }
 
 function paintMap() {
   const counts = d3.rollup(filtered("st"), (v) => v.length, (r) => r.state);
   const max = d3.max([...counts.values()]) || 1;
-  color = d3.scaleSequential([0, max], d3.interpolateRgb("#f1eee8", "#e4572e"));
+  const color = d3.scaleSequential([0, max], d3.interpolateRgb("#f1eee8", "#e4572e"));
   paths
     .attr("fill", (f) => counts.get(f.properties.name) ? color(counts.get(f.properties.name)) : "#ebe8e1")
     .classed("sel", (f) => f.properties.name === state.st)
@@ -103,7 +102,6 @@ function paintMonths() {
   const max = d3.max(months, (m) => c.get(m) || 0) || 1;
   $("months").innerHTML = months.map((m) => `<div class="on" style="height:${Math.max(2, ((c.get(m) || 0) / max) * 56)}px" title="${m}: ${c.get(m) || 0}"></div>`).join("");
   const lab = (m) => new Date(m + "-01T00:00:00").toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
-  $("months").insertAdjacentHTML("afterend", "");
   document.querySelector(".months-label")?.remove();
   $("months").insertAdjacentHTML("afterend", `<div class="months-label"><span>${lab(months[0])}</span><span>records per month</span><span>${lab(months[11])}</span></div>`);
 }
