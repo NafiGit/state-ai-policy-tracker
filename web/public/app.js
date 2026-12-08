@@ -8,6 +8,21 @@ const PAGE = 40;
 const $ = (id) => document.getElementById(id);
 const state = { q: "", st: "", cat: "", from: "", to: "", hideBorder: false, sort: "date_desc", shown: PAGE };
 let ALL = [];
+const SHAPES = {};
+const GLYPH = { policy_mission: "¶", regulation: "§", task_force: "◆", mou_partnership: "⇄", funding: "₹",
+  infrastructure: "▦", skilling: "✎", public_service: "◎", ai_in_governance: "⚙", other: "•" };
+function buildShapes(geo) {
+  for (const f of geo.features) {
+    const proj = d3.geoMercator().fitExtent([[6, 6], [58, 58]], f);
+    SHAPES[f.properties.name] = d3.geoPath(proj)(f);
+  }
+}
+function thumb(r, cls = "thumb") {
+  const d = SHAPES[r.state];
+  const shape = d ? `<path d="${d}"/>` : `<circle cx="32" cy="32" r="10"/>`;
+  const day = r.date ? new Date(r.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+  return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${shape}${cls === "thumb" ? `<text class="g" x="58" y="13" text-anchor="end">${GLYPH[r.category] || "•"}</text><text class="d" x="6" y="60">${esc(day)}</text>` : ""}</svg>`;
+}
 let META = {};
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -50,16 +65,16 @@ function renderList() {
   const states = new Set(rows.map((r) => r.state)).size;
   $("count").textContent = `${rows.length} records · ${states} ${states === 1 ? "state" : "states"}`;
   const html = rows.slice(0, state.shown).map((r) => {
-    const tags = (r.tags || []).map((t) => `<code>${esc(t)}</code>`).join("");
+    const tags = (r.tags || []).filter((t) => t !== r.category).map((t) => `<code>${esc(t)}</code>`).join("");
     const copies = r.duplicate_count > 1
       ? `<div class="copies">Reported ${r.duplicate_count} times${r.other_sources?.length ? `, also by ${esc(r.other_sources.slice(0, 4).join(", "))}` : ""}</div>` : "";
     const amt = r.amount_inr ? `<span>${inr(r.amount_inr)}</span>` : r.amount_raw ? `<span>${esc(r.amount_raw)}</span>` : "";
     const flag = r.borderline ? `<div class="flag">Borderline: ${esc(r.borderline_reason)}</div>` : "";
     const summary = r.summary && r.summary !== r.headline ? `<p>${esc(r.summary)}</p>` : "";
-    return `<li class="rec">
+    return `<li class="rec">${thumb(r)}<div class="body">
       <div class="meta"><span class="st">${esc(r.state)}</span><span>${fmtDate(r.date, r.date_precision)}</span><span>${esc(LABELS[r.category] || r.category)}</span>${amt}<span>${esc(r.source_name)}</span></div>
       <h2><a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.headline)}</a></h2>
-      ${summary}${copies}<div class="tags">${tags}</div>${flag}
+      ${summary}${copies}${tags ? `<div class="tags">${tags}</div>` : ""}${flag}</div>
     </li>`;
   }).join("");
   $("records").innerHTML = html || `<li class="empty">Nothing matches these filters.</li>`;
@@ -129,10 +144,20 @@ function lede() {
   $("lede").innerHTML = `<b>${ALL.length}</b> AI policy announcements from <b>${st}</b> states and territories, from ${copies} articles after removing duplicate coverage. Last 12 months to ${fmtDate(META.generated)}.`;
 }
 
+function ticker() {
+  const newest = ALL.filter((r) => r.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+  const items = newest.map((r) =>
+    `<a class="tk-item" href="${esc(r.source_url)}" target="_blank" rel="noopener">${thumb(r, "tk-thumb")}<span class="tk-meta">${fmtDate(r.date)} · ${esc(r.state)}</span>${esc(r.headline)}</a>`).join("");
+  $("tk").innerHTML = items + `<span aria-hidden="true" class="tk-dup">${items}</span>`;
+  $("tk").querySelectorAll(".tk-dup a").forEach((a) => a.tabIndex = -1);
+}
+
 async function main() {
   const [data, geo] = await Promise.all([fetch("data.json").then((r) => r.json()), fetch("india-states.geojson").then((r) => r.json())]);
   ALL = data.records; META = data.meta;
   lede();
+  buildShapes(geo);
+  ticker();
   const states = [...new Set(ALL.map((r) => r.state))].sort();
   $("state").insertAdjacentHTML("beforeend", states.map((s) => `<option>${esc(s)}</option>`).join(""));
   $("category").insertAdjacentHTML("beforeend", Object.entries(LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(""));

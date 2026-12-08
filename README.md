@@ -33,6 +33,8 @@ web/public/ static site: index.html, app.js, style.css, data.json, India GeoJSON
 tests/      pytest suite for the transforms
 ```
 
+The page has a scrolling "Breaking" strip at the top with the 10 newest records (it pauses on hover and stays still if your system asks for reduced motion). Each record card has a small thumbnail drawn in the browser from the state's outline in the map GeoJSON, with a category mark and the date. No images are fetched from news sites.
+
 Add a source by writing a class with a `fetch()` method and adding it to `scrapers/registry.py`.
 
 ## Sources and trade-offs
