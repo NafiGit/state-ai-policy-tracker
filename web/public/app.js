@@ -117,7 +117,11 @@ function paintCats() {
   $("cats").querySelectorAll(".cat").forEach((b) => b.onclick = () => { state.cat = state.cat === b.dataset.k ? "" : b.dataset.k; $("category").value = state.cat; refresh(); });
 }
 
-function setState(name) { state.st = name; $("state").value = name; refresh(); }
+function setState(name) {
+  state.st = name; $("state").value = name;
+  history.replaceState(null, "", name ? "#state=" + encodeURIComponent(name) : location.pathname);
+  refresh();
+}
 
 function refresh() { state.shown = PAGE; paintMap(); paintMonths(); paintCats(); renderList(); }
 
@@ -148,6 +152,7 @@ async function main() {
     ["q", "state", "category", "from", "to"].forEach((id) => ($(id).value = ""));
     $("hideBorder").checked = false; refresh();
   };
-  refresh();
+  const fromHash = decodeURIComponent((location.hash.match(/state=([^&]+)/) || [])[1] || "");
+  if (states.includes(fromHash)) setState(fromHash); else refresh();
 }
 main().catch((e) => { $("lede").textContent = "Could not load data: " + e.message; });

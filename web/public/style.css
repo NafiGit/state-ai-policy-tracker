@@ -78,3 +78,11 @@ select, input[type=date] { padding: 7px 8px; border: 1px solid var(--line); bord
   h1 { font-size: 23px; }
   .cats { display: none; }
 }
+*, *::before, *::after { box-sizing: border-box; }
+.grid > * { min-width: 0; }
+.rec h2, .rec p, .copies { overflow-wrap: anywhere; }
+.months { overflow: hidden; }
+@media (max-width: 860px) {
+  .wrap { padding: 0 16px; }
+  .months-label span:nth-child(2) { display: none; }
+}

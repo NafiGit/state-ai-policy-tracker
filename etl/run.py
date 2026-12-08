@@ -49,7 +49,7 @@ def extract(cached: bool, only: list[str] | None):
 
 
 def transform(raw: list[dict], today: date):
-    stats = {"fetched": Counter(), "dropped": Counter(), "kept": Counter()}
+    stats = {"fetched": Counter(), "dropped": Counter(), "kept": Counter(), "dropped_by_adapter": Counter()}
     cutoff = today - timedelta(days=WINDOW_DAYS)
     rows = []
     for a in raw:
@@ -65,17 +65,21 @@ def transform(raw: list[dict], today: date):
         rel = text.relevance(body)
         if not rel["relevant"]:
             stats["dropped"][f"not relevant: {rel['reason']}"] += 1
+            stats["dropped_by_adapter"][(ad, f"not relevant: {rel['reason']}")] += 1
             continue
         st = states.detect(body, a.get("extra", {}).get("query_state"))
         if not st["state"]:
             stats["dropped"]["no state found"] += 1
+            stats["dropped_by_adapter"][(ad, "no state found")] += 1
             continue
         d = dates.normalise(a["published_raw"])
         if d["date"] and date.fromisoformat(d["date"]) < cutoff:
             stats["dropped"]["older than 12 months"] += 1
+            stats["dropped_by_adapter"][(ad, "older than 12 months")] += 1
             continue
         if d["date"] and date.fromisoformat(d["date"]) > today:
             stats["dropped"]["date in future"] += 1
+            stats["dropped_by_adapter"][(ad, "date in future")] += 1
             continue
         cls = text.classify(body)
         borderline, reasons = rel["borderline"], [rel["reason"]] if rel["borderline"] else []
@@ -180,6 +184,7 @@ def main(argv=None):
     run_stats = {
         "today": today.isoformat(), "raw_total": len(raw), "fetched_by_adapter": dict(stats["fetched"]),
         "kept_by_adapter": dict(stats["kept"]), "dropped": dict(stats["dropped"]),
+        "dropped_by_adapter": {f"{a} | {r}": n for (a, r), n in stats["dropped_by_adapter"].items()},
         "relevant_rows": len(rows), "records_after_dedup": len(records), "copies_collapsed": merged,
         "records_by_state": dict(Counter(r["state"] for r in records)),
         "records_by_category": dict(Counter(r["category"] for r in records)),
