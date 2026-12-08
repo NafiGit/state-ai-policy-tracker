@@ -57,6 +57,10 @@ def transform(raw: list[dict], today: date):
         stats["fetched"][ad] += 1
         title = text.clean_html(a["title"])
         desc = text.clean_html(a["summary_raw"])
+        # Google News descriptions end with the outlet name, which can look like a state
+        # ("Telangana Today"). Drop it before looking for states.
+        if a["source_name"] and desc.endswith(a["source_name"]):
+            desc = desc[: -len(a["source_name"])].strip()
         body = f"{title}. {desc}"
         rel = text.relevance(body)
         if not rel["relevant"]:

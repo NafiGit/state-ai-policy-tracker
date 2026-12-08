@@ -32,7 +32,7 @@ ALIASES = {
     "orissa": "Odisha", "uttaranchal": "Uttarakhand", "pondicherry": "Puducherry",
     "jammu and kashmir": "Jammu and Kashmir", "jammu & kashmir": "Jammu and Kashmir",
     "j&k": "Jammu and Kashmir", "new delhi": "Delhi", "nct of delhi": "Delhi",
-    "andaman": "Andaman and Nicobar Islands",
+    "andaman": "Andaman and Nicobar Islands", "andhra": "Andhra Pradesh",
 }
 for _n in STATES + UTS:
     ALIASES.setdefault(_n.lower(), _n)
