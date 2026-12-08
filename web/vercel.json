@@ -1,9 +1,9 @@
 {
   "cleanUrls": false,
   "rewrites": [
-    { "source": "/data.json", "destination": "/public/data.json" },
-    { "source": "/records.csv", "destination": "/public/records.csv" },
-    { "source": "/records.xlsx", "destination": "/public/records.xlsx" },
-    { "source": "/india-states.geojson", "destination": "/public/india-states.geojson" }
+    { "source": "/data.json", "destination": "/assets/data.json" },
+    { "source": "/records.csv", "destination": "/assets/records.csv" },
+    { "source": "/records.xlsx", "destination": "/assets/records.xlsx" },
+    { "source": "/india-states.geojson", "destination": "/assets/india-states.geojson" }
   ]
 }

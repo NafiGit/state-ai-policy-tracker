@@ -32,7 +32,8 @@ data/       tracker.db, records.csv, records.xlsx, run_stats.json, raw_articles.
 web/        static site, no build step (native ES modules), deployed as-is to Vercel
   index.html
   vercel.json        keeps the old /data.json and /records.* links working
-  public/            data.json, records.csv/xlsx, India GeoJSON, vendored d3 (ETL writes here)
+  assets/            data.json, records.csv/xlsx, India GeoJSON, vendored d3 (ETL writes here;
+                     not called public/ because Vercel would serve only that folder)
   src/
     main.js          bootstrap: load data, wire components to the store
     state/store.js   filters, sort, paging, URL hash

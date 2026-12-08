@@ -1,5 +1,5 @@
-const DATA_URL = "public/data.json";
-const GEO_URL = "public/india-states.geojson";
+const DATA_URL = "assets/data.json";
+const GEO_URL = "assets/india-states.geojson";
 
 export async function loadData() {
   const [data, geo] = await Promise.all([

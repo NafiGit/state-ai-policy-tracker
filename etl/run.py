@@ -2,7 +2,7 @@
 
 Extract  -> run every enabled scraper adapter (or reuse data/raw_articles.json with --cached)
 Transform-> clean, relevance, state, date, window, taxonomy, amounts, dedup
-Load     -> data/tracker.db, data/records.csv, data/records.xlsx, web/public/data.json
+Load     -> data/tracker.db, data/records.csv, data/records.xlsx, web/assets/data.json
 
 Stage counts go to data/run_stats.json so the drop at each step is visible.
 """
@@ -20,7 +20,7 @@ from etl.transform import dates, dedup, states, text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-WEB = os.path.join(ROOT, "web", "public")
+WEB = os.path.join(ROOT, "web", "assets")
 WINDOW_DAYS = 365
 
 
