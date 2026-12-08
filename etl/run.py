@@ -171,6 +171,9 @@ def main(argv=None):
     load.to_sqlite(os.path.join(DATA, "tracker.db"), records, copies, sources)
     load.to_csv(os.path.join(DATA, "records.csv"), records)
     load.to_xlsx(os.path.join(DATA, "records.xlsx"), records)
+    # The web page offers the same files for download.
+    load.to_csv(os.path.join(WEB, "records.csv"), records)
+    load.to_xlsx(os.path.join(WEB, "records.xlsx"), records)
     meta = {"generated": today.isoformat(), "window_days": WINDOW_DAYS, "raw": len(raw),
             "relevant": len(rows), "records": len(records), "focus_states": states.FOCUS}
     load.to_json(os.path.join(WEB, "data.json"), records, meta)

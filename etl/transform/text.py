@@ -68,7 +68,7 @@ TAXONOMY = [
                          r"\bagreement\b", r"\bsigns?\b"]),
     ("funding", [r"\bbudget\b", r"\bcrore\b", r"\blakh\b", r"\bfund", r"\ballocat", r"\binvest",
                  r"\bgrant\b", r"\b(?:Rs|₹|INR)\.? ?\d"]),
-    ("infrastructure", [r"centre of excellence", r"center of excellence", r"\bCoE\b", r"\bdata ?cent",
+    ("infrastructure", [r"centre of excellence", r"center of excellence", r"\bCoEs?\b", r"\bdata ?cent",
                         r"\bcompute\b", r"\bGPU", r"\bAI (?:city|park|hub|lab|campus)\b", r"\bsupercomput",
                         r"\binnovation (?:hub|centre)\b", r"\bincubat"]),
     ("skilling", [r"\bskill", r"\btrain(?:ing|s|ed)?\b", r"\bcurriculum\b", r"\bcourse", r"\bstudents?\b",

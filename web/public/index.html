@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State AI Policy Tracker · India</title>
+<meta name="description" content="AI policy activity across Indian states, collected from news and official releases.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>State AI Policy Tracker</h1>
+    <p class="lede" id="lede">Loading records…</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="mapcol" aria-label="Map of records by state">
+    <svg id="map" role="img" aria-label="India map shaded by number of records"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="months" id="months" aria-label="Records per month"></div>
+    <div class="cats" id="cats" aria-label="Records per category"></div>
+  </section>
+
+  <section class="listcol">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search headlines and summaries" aria-label="Search">
+      <div class="row">
+        <select id="state" aria-label="State"><option value="">All states</option></select>
+        <select id="category" aria-label="Category"><option value="">All categories</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="date_desc">Newest first</option>
+          <option value="date_asc">Oldest first</option>
+          <option value="copies_desc">Most reported</option>
+          <option value="state_asc">State A to Z</option>
+          <option value="amount_desc">Largest amount</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="date">From <input id="from" type="date"></label>
+        <label class="date">To <input id="to" type="date"></label>
+        <label class="check"><input id="hideBorder" type="checkbox"> Hide borderline</label>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <p class="count" id="count"></p>
+    </div>
+    <ol class="records" id="records"></ol>
+    <button id="more" type="button" class="more" hidden>Show more</button>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Data: Google News RSS, PIB, state gov.in sites and newspaper feeds, collected by the pipeline in
+  <a href="https://github.com/NafiGit/state-ai-policy-tracker">this repo</a>. Download
+  <a href="records.csv">CSV</a> or <a href="records.xlsx">XLSX</a>. Borderline items are kept and marked so you can judge them.</p>
+</footer>
+
+<script src="vendor/d3.v7.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
