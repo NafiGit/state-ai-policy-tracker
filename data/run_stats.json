@@ -14,30 +14,30 @@
   "et_government": 10
  },
  "kept_by_adapter": {
-  "google_news": 527,
+  "google_news": 518,
   "pib": 14,
-  "state_gov_sites": 36,
+  "state_gov_sites": 12,
   "hindu_tech": 1,
   "et_government": 1
  },
  "dropped": {
-  "not relevant: no_ai_term": 2171,
-  "not relevant: no_government_signal": 454,
+  "not relevant: no_ai_term": 2172,
+  "not relevant: no_government_signal": 486,
   "no state found": 91,
   "older than 12 months": 1
  },
- "relevant_rows": 579,
- "records_after_dedup": 450,
- "copies_collapsed": 129,
+ "relevant_rows": 546,
+ "records_after_dedup": 424,
+ "copies_collapsed": 122,
  "records_by_state": {
-  "Telangana": 45,
-  "Maharashtra": 54,
-  "Karnataka": 91,
-  "Kerala": 29,
+  "Telangana": 35,
+  "Maharashtra": 50,
+  "Karnataka": 87,
+  "Kerala": 27,
+  "Andhra Pradesh": 3,
+  "Uttar Pradesh": 76,
   "Gujarat": 50,
-  "Andhra Pradesh": 2,
-  "Uttar Pradesh": 80,
-  "Odisha": 29,
+  "Odisha": 26,
   "Tamil Nadu": 64,
   "Goa": 1,
   "Delhi": 1,
@@ -46,17 +46,17 @@
   "Rajasthan": 2
  },
  "records_by_category": {
-  "policy_mission": 90,
-  "funding": 100,
-  "other": 69,
-  "mou_partnership": 54,
-  "ai_in_governance": 23,
-  "infrastructure": 32,
+  "policy_mission": 84,
+  "mou_partnership": 82,
+  "other": 61,
+  "infrastructure": 33,
+  "ai_in_governance": 21,
+  "funding": 69,
   "regulation": 14,
   "skilling": 35,
-  "public_service": 27,
-  "task_force": 6
+  "public_service": 20,
+  "task_force": 5
  },
- "borderline": 131,
- "clusters_gt1": 87
+ "borderline": 123,
+ "clusters_gt1": 82
 }
