@@ -17,7 +17,7 @@ All numbers below come from the run on 8 Dec 2026 (`data/run_stats.json`).
 
 Useful flags:
 
-- `--cached` reuses the saved feed responses in `data/cache/`. No network.
+- `--cached` reuses the fetched items in `data/raw_articles.json`. No network.
 - `--only google_news,pib` runs some adapters only.
 - `--today 2026-12-08` fixes the reference date, so the 12-month window is repeatable.
 
