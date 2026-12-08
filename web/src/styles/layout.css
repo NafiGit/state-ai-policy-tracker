@@ -1,0 +1,12 @@
+/* Page frame: header, two-column grid, footer. */
+/* header */
+.top { padding: var(--s5) 0 0; }
+h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.025em; margin: 0 0 var(--s1); font-weight: 650; }
+.lede { margin: 0; color: var(--muted); max-width: 680px; font-size: 16px; }
+.lede b { color: var(--ink); font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: var(--s5); padding-top: var(--s5); }
+.grid > * { min-width: 0; }
+
+.foot { color: var(--faint); font-size: 13px; padding-top: var(--s4); padding-bottom: var(--s5); margin-top: var(--s4); }
+.foot a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }

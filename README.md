@@ -12,7 +12,7 @@ All numbers below come from the run on 8 Dec 2026 (`data/run_stats.json`).
 1. Use Python 3.11 or newer.
 2. Install: `pip install -r requirements.txt`
 3. Run the whole pipeline: `python -m etl.run`
-4. Open the site: `cd web/public && python -m http.server 8000`, then go to http://localhost:8000
+4. Open the site: `cd web && python -m http.server 8000`, then go to http://localhost:8000 (it uses native ES modules, so open it through a server, not as a file)
 5. Run the tests: `pytest -q`
 
 Useful flags:
@@ -29,7 +29,17 @@ No API keys are needed. `.env.example` lists the two optional settings: a contac
 scrapers/   one adapter per source, all behind BaseScraper.fetch() -> list[RawArticle]
 etl/        run.py (extract, transform, load), transform/ (states, dates, text, dedup), load.py
 data/       tracker.db, records.csv, records.xlsx, run_stats.json, raw_articles.json
-web/public/ static site: index.html, app.js, style.css, data.json, India GeoJSON, d3
+web/        static site, no build step (native ES modules), deployed as-is to Vercel
+  index.html
+  vercel.json        keeps the old /data.json and /records.* links working
+  public/            data.json, records.csv/xlsx, India GeoJSON, vendored d3 (ETL writes here)
+  src/
+    main.js          bootstrap: load data, wire components to the store
+    state/store.js   filters, sort, paging, URL hash
+    data/load.js     fetches data.json and the GeoJSON
+    components/      ticker, map, months, categories, filters, recordList, recordCard, thumbnail, lede
+    lib/             dom helpers, formatting (dates, crore/lakh), category labels
+    styles/          index.css imports tokens, base, layout, components/*, responsive
 tests/      pytest suite for the transforms
 ```
 

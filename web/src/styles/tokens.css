@@ -1,0 +1,15 @@
+/* Design tokens: colours, type, spacing. */
+:root {
+  --bg: #fbfaf7;
+  --ink: #18181b;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --line: #ecebe6;
+  --card: #ffffff;
+  --accent: #e4572e;
+  --accent-soft: #fbe4dc;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  /* spacing in steps of 8 */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+}

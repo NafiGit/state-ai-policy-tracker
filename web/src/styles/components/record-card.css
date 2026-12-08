@@ -1,0 +1,18 @@
+/* record cards */
+.records { list-style: none; padding: 0; margin: 0; }
+.rec { padding: var(--s3) 0; border-top: 1px solid var(--line); display: flex; gap: var(--s2); align-items: flex-start; }
+.rec .body { flex: 1; min-width: 0; }
+.rec .meta { font: 12px var(--mono); color: var(--faint); display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.rec .meta .st { color: var(--accent); }
+.rec h2 { font-size: 16.5px; line-height: 1.45; margin: 6px 0 0; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.rec h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.rec p { margin: 6px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.rec .tags { margin-top: var(--s1); font: 12px var(--mono); color: var(--faint); }
+.rec .tags code { background: none; padding: 0; margin-right: 10px; font: inherit; }
+.rec .tags code::before { content: "#"; }
+.rec .flag { margin-top: var(--s1); font-size: 13px; color: var(--muted); }
+.rec .flag::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.rec .copies { font-size: 13px; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
+.more { margin: var(--s4) 0 var(--s5); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 20px; cursor: pointer; font-size: 14px; }
+.more:hover { border-color: var(--faint); }
+.empty { padding: var(--s5) 0; color: var(--muted); }

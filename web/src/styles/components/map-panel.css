@@ -1,0 +1,22 @@
+/* map, legend, month strip, category bars */
+.mapcol { position: sticky; top: var(--s3); align-self: start; }
+#map { width: 100%; height: auto; display: block; }
+#map path { stroke: var(--bg); stroke-width: 0.6; cursor: pointer; transition: opacity .15s; }
+#map path:hover { opacity: .8; }
+#map path.sel { stroke: var(--ink); stroke-width: 1.4; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); font: 12px var(--mono); color: var(--muted); margin: var(--s1) 0 var(--s4); }
+.legend .ramp { flex: 0 0 96px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #f1eee8, var(--accent)); }
+
+.months { display: flex; align-items: flex-end; gap: 3px; height: 56px; margin-bottom: var(--s1); overflow: hidden; }
+.months div { flex: 1; background: var(--line); border-radius: 2px 2px 0 0; min-height: 2px; }
+.months div.on { background: var(--accent); opacity: .85; }
+.months-label { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--faint); margin-bottom: var(--s4); }
+
+.cats { display: grid; gap: var(--s1); }
+.cat { display: grid; grid-template-columns: 128px 1fr 32px; align-items: center; gap: var(--s1); font: 13px var(--sans);
+       background: none; border: 0; padding: 2px 0; text-align: left; color: var(--muted); cursor: pointer; }
+.cat:hover, .cat.on { color: var(--ink); }
+.cat .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.cat .bar i { display: block; height: 100%; background: var(--faint); }
+.cat.on .bar i { background: var(--accent); }
+.cat .n { font: 12px var(--mono); color: var(--faint); text-align: right; }

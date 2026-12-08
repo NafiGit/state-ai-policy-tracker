@@ -1,0 +1,5 @@
+/* Reset and element defaults. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); text-decoration: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--s4); }

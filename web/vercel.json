@@ -1,0 +1,9 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/data.json", "destination": "/public/data.json" },
+    { "source": "/records.csv", "destination": "/public/records.csv" },
+    { "source": "/records.xlsx", "destination": "/public/records.xlsx" },
+    { "source": "/india-states.geojson", "destination": "/public/india-states.geojson" }
+  ]
+}

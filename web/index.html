@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>State AI Policy Tracker · India</title>
 <meta name="description" content="AI policy activity across Indian states, collected from news and official releases.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="src/styles/index.css">
 </head>
 <body>
 <div class="ticker" aria-label="Newest records">
@@ -57,10 +57,10 @@
 <footer class="wrap foot">
   <p>Data: Google News RSS, PIB, state gov.in sites and newspaper feeds, collected by the pipeline in
   <a href="https://github.com/NafiGit/state-ai-policy-tracker">this repo</a>. Download
-  <a href="records.csv">CSV</a> or <a href="records.xlsx">XLSX</a>. Borderline items are kept and marked so you can judge them.</p>
+  <a href="public/records.csv">CSV</a> or <a href="public/records.xlsx">XLSX</a>. Borderline items are kept and marked so you can judge them.</p>
 </footer>
 
-<script src="vendor/d3.v7.min.js"></script>
-<script src="app.js"></script>
+<script src="public/vendor/d3.v7.min.js"></script>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

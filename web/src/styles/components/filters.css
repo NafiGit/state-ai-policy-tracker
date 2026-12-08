@@ -1,0 +1,15 @@
+/* filter bar */
+.controls { position: sticky; top: 0; background: var(--bg); padding: var(--s1) 0 var(--s2); z-index: 2; }
+input, select, button { font: inherit; color: var(--ink); }
+#q { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 15px; }
+#q::placeholder { color: var(--faint); }
+#q:focus, select:focus, input[type=date]:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s1); align-items: center; }
+select, input[type=date] { padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 14px; color: var(--ink); cursor: pointer; }
+select:hover, input[type=date]:hover { background: var(--card); border-color: var(--line); }
+.date { font-size: 13px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+.check { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.check input { accent-color: var(--accent); }
+#reset { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px; font-size: 13px; margin-left: auto; }
+#reset:hover { color: var(--ink); }
+.count { margin: var(--s2) 0 0; font: 12px var(--mono); color: var(--faint); }

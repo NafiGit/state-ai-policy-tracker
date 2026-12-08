@@ -1,0 +1,23 @@
+/* Phone and narrow-screen overrides. Loaded last. */
+@media (max-width: 860px) {
+  .wrap { padding: 0 var(--s2); }
+  .ticker { padding: 0 var(--s2) 0 var(--s1); gap: var(--s1); }
+  .tk-item { font-size: 13px; }
+  .thumb { width: 56px; height: 56px; border-radius: 10px; }
+  .rec { gap: 12px; }
+  .top { padding-top: var(--s4); }
+  h1 { font-size: 24px; }
+  .lede { font-size: 15px; }
+  .grid { grid-template-columns: 1fr; gap: var(--s3); padding-top: var(--s3); }
+  .mapcol { position: static; }
+  #map { max-width: 340px; margin: 0 auto; }
+  .legend { justify-content: center; }
+  .cats { display: none; }
+  .months-label span:nth-child(2) { display: none; }
+  .months-label { margin-bottom: 0; }
+  .row select { flex: 1 1 30%; min-width: 0; }
+  .date { flex: 1 1 40%; }
+  .date input { flex: 1; min-width: 0; }
+  .row { gap: 4px 8px; }
+  select, input[type=date] { border-color: var(--line); background: var(--card); }
+}
