@@ -1,0 +1,4 @@
+# Runtime: standard library only, plus these
+openpyxl>=3.1
+# Tests
+pytest>=8
